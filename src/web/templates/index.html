@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Distributed Port Scanner</title>
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Distributed Port Scanner</h1>
+    <div class="subtitle">
+        A port scanning tool using principles of Parallel & Distributed Computing
+    </div>
+
+    <label>Target IP Address</label>
+    <input id="ip" placeholder="127.0.0.1">
+
+    <label>Port Range</label>
+    <input id="start" placeholder="Start Port (e.g. 1)">
+    <input id="end" placeholder="End Port (e.g. 60000)">
+
+    <label>Scan Mode</label>
+    <select id="mode">
+        <option value="sequential">Sequential (Baseline)</option>
+        <option value="parallel">Parallel (Multiprocessing)</option>
+        <option value="benchmark">Benchmark (Sequential → Parallel)</option>
+    </select>
+
+    <button id="scanBtn" onclick="startScan()">▶ Start Scan</button>
+    <button id="stopBtn" onclick="stopScan()" disabled>⛔ Stop Scan</button>
+
+    <div class="progress">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+
+    <!-- Terminal Output -->
+    <div class="terminal" id="terminal"></div>
+
+    <div class="footer">
+        Official McLovin Approved
+    </div>
+</div>
+
+<!-- External JavaScript -->
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+</body>
+</html>
